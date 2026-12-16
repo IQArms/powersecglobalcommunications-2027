@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils'
 import { LanguageProvider, useLanguage } from './language-provider'
 import { LanguageSwitch } from './language-switch'
 import { AnotherWayScreen } from './screens/another-way-screen'
+import { AnvurmCommandScreen } from './screens/anvurm-command-screen'
 import { AudienceScreen } from './screens/audience-screen'
 import { ChooseScreen } from './screens/choose-screen'
 import { CollapseScreen } from './screens/collapse-screen'
@@ -20,7 +21,7 @@ import { SolutionsScreen } from './screens/solutions-screen'
 import { WelcomeScreen } from './screens/welcome-screen'
 import { WorksScreen } from './screens/works-screen'
 
-const STEPS = ['welcome', 'audience', 'choose', 'works', 'collapse', 'contact-family', 'contact-mom', 'contact-lead', 'contact-boss', 'decision', 'another', 'restored', 'reflection', 'final', 'compare', 'solutions'] as const
+const STEPS = ['welcome', 'audience', 'choose', 'works', 'collapse', 'contact-family', 'contact-mom', 'contact-lead', 'contact-boss', 'decision', 'another', 'restored', 'reflection', 'final', 'compare', 'solutions', 'anvurm-command'] as const
 const CHAPTERS = STEPS.length - 1
 type AudienceId = 'family' | 'work' | 'team' | 'leader'
 const audienceContactOrder: Record<AudienceId, [0 | 1 | 2 | 3, 0 | 1 | 2 | 3, 0 | 1 | 2 | 3, 0 | 1 | 2 | 3]> = {
@@ -126,6 +127,7 @@ function Story() {
                 }}
               />
             )}
+            {current === 'anvurm-command' && <AnvurmCommandScreen />}
           </main>
 
           <footer className="sticky bottom-0 z-40 bg-linear-to-t from-background via-background/95 to-transparent px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-6 sm:px-8">
