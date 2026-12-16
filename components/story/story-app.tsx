@@ -7,9 +7,11 @@ import { cn } from '@/lib/utils'
 import { LanguageProvider, useLanguage } from './language-provider'
 import { LanguageSwitch } from './language-switch'
 import { AnotherWayScreen } from './screens/another-way-screen'
+import { AudienceScreen } from './screens/audience-screen'
 import { ChooseScreen } from './screens/choose-screen'
 import { CollapseScreen } from './screens/collapse-screen'
 import { ContactScreen } from './screens/contact-screen'
+import { DecisionScreen } from './screens/decision-screen'
 import { CompareScreen } from './screens/compare-screen'
 import { FinalScreen } from './screens/final-screen'
 import { ReflectionScreen } from './screens/reflection-screen'
@@ -18,7 +20,7 @@ import { SolutionsScreen } from './screens/solutions-screen'
 import { WelcomeScreen } from './screens/welcome-screen'
 import { WorksScreen } from './screens/works-screen'
 
-const STEPS = ['welcome', 'choose', 'works', 'collapse', 'contact-family', 'contact-mom', 'contact-lead', 'contact-boss', 'another', 'restored', 'reflection', 'final', 'compare', 'solutions'] as const
+const STEPS = ['welcome', 'audience', 'choose', 'works', 'collapse', 'contact-family', 'contact-mom', 'contact-lead', 'contact-boss', 'decision', 'another', 'restored', 'reflection', 'final', 'compare', 'solutions'] as const
 const CHAPTERS = STEPS.length - 1
 
 export function StoryApp() {
@@ -34,6 +36,7 @@ function Story() {
   const [step, setStep] = useState(0)
   const [scenario, setScenario] = useState<ScenarioId>('blackout')
   const [collapseDone, setCollapseDone] = useState(false)
+  const [decisionDone, setDecisionDone] = useState(false)
 
   const goTo = useCallback((next: number) => {
     setStep(Math.max(0, Math.min(STEPS.length - 1, next)))
@@ -43,7 +46,7 @@ function Story() {
   const handleCollapseDone = useCallback((done: boolean) => setCollapseDone(done), [])
 
   const current = STEPS[step]
-  const showContinue = step >= 2 && step < STEPS.length - 1
+  const showContinue = step >= 3 && step < STEPS.length - 1
   const continueBlocked = current === 'collapse' && !collapseDone
 
   return (
@@ -87,16 +90,19 @@ function Story() {
                 onSelect={(id) => {
                   setScenario(id)
                   setCollapseDone(false)
+                  setDecisionDone(false)
                   goTo(2)
                 }}
               />
             )}
+            {current === 'audience' && <AudienceScreen onSelect={() => goTo(2)} />}
             {current === 'works' && <WorksScreen scenario={scenario} />}
             {current === 'collapse' && <CollapseScreen scenario={scenario} onDone={handleCollapseDone} />}
             {current === 'contact-family' && <ContactScreen contactIndex={0} />}
             {current === 'contact-mom' && <ContactScreen contactIndex={1} />}
             {current === 'contact-lead' && <ContactScreen contactIndex={2} />}
             {current === 'contact-boss' && <ContactScreen contactIndex={3} />}
+            {current === 'decision' && <DecisionScreen onDone={() => setDecisionDone(true)} />}
             {current === 'another' && <AnotherWayScreen />}
             {current === 'restored' && <RestoredScreen scenario={scenario} />}
             {current === 'reflection' && <ReflectionScreen />}
@@ -107,6 +113,7 @@ function Story() {
                 scenario={scenario}
                 onRestart={() => {
                   setCollapseDone(false)
+                  setDecisionDone(false)
                   goTo(0)
                 }}
               />
@@ -127,7 +134,7 @@ function Story() {
                 <button
                   type="button"
                   onClick={() => goTo(step + 1)}
-                  disabled={continueBlocked}
+                  disabled={continueBlocked || (current === 'decision' && !decisionDone)}
                   className="group flex h-14 flex-1 items-center justify-center gap-2 rounded-full bg-foreground font-semibold text-background transition-all active:scale-[0.98] disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                 >
                   {t.ui.continue}

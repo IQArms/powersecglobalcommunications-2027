@@ -26,6 +26,17 @@ export const en = {
     title: 'Where are you when it happens?',
     hint: 'Tap one to begin.',
   },
+  audience: {
+    eyebrow: 'Who is this for?',
+    title: 'Which situation feels familiar?',
+    hint: 'Choose a point of view for the story.',
+    options: [
+      { id: 'family', title: 'Family', body: 'When the people you love are waiting for an answer.' },
+      { id: 'work', title: 'Workplace', body: 'When operations are at risk.' },
+      { id: 'team', title: 'Team lead', body: 'When everyone is your responsibility.' },
+      { id: 'leader', title: 'Leadership', body: 'When a decision is needed in minutes.' },
+    ],
+  },
   scenarios: {
     blackout: {
       title: 'Major Power Outage',
@@ -139,6 +150,17 @@ export const en = {
     caption: 'Phone to small nearby devices to phone — passing the message hand to hand.',
     you: 'You',
     them: 'Your family',
+  },
+  decision: {
+    eyebrow: 'The decision point',
+    title: 'Communication is gone. What do you do?',
+    body: 'In the next few minutes, waiting is also a decision.',
+    options: [
+      { title: 'Wait for it to come back', body: 'The situation keeps getting worse.' },
+      { title: 'Call everyone', body: 'The normal network is still unavailable.' },
+      { title: 'Start the backup plan', body: 'The team knows who to reach and how.' },
+    ],
+    confirmation: 'The connection is now maintained by plan.',
   },
   restored: {
     title: 'Communication is restored.',

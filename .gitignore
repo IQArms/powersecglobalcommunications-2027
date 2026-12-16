@@ -6,6 +6,10 @@
 
 # local agent/runtime files
 /AGENTS.md
+/.pnpm-store/
+
+# local agent/runtime files
+/AGENTS.md
 
 # next.js
 /.next/

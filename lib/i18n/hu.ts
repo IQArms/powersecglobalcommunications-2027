@@ -28,6 +28,17 @@ export const hu: Dictionary = {
     title: 'Hol vagy, amikor megtörténik?',
     hint: 'Koppints egyre a kezdéshez.',
   },
+  audience: {
+    eyebrow: 'Kinek szól?',
+    title: 'Melyik helyzet ismerős?',
+    hint: 'Válassz egy nézőpontot a történethez.',
+    options: [
+      { id: 'family', title: 'Család', body: 'Amikor a szeretteid várják a választ.' },
+      { id: 'work', title: 'Munkahely', body: 'Amikor a működés kerül veszélybe.' },
+      { id: 'team', title: 'Csapatvezető', body: 'Amikor mindenkiért te felelsz.' },
+      { id: 'leader', title: 'Vezetőség', body: 'Amikor dönteni kell percek alatt.' },
+    ],
+  },
   scenarios: {
     blackout: {
       title: 'Nagy áramszünet',
@@ -141,6 +152,17 @@ export const hu: Dictionary = {
     caption: 'Telefontól kis közeli eszközökön át telefonig — kézről kézre adva az üzenetet.',
     you: 'Te',
     them: 'A családod',
+  },
+  decision: {
+    eyebrow: 'A döntési pont',
+    title: 'Elment a kommunikáció. Mit teszel?',
+    body: 'A következő percekben a várakozás is döntés.',
+    options: [
+      { title: 'Vársz, hátha visszajön', body: 'A helyzet közben tovább romlik.' },
+      { title: 'Telefonálsz mindenkinek', body: 'A normál hálózat továbbra sem elérhető.' },
+      { title: 'Elindítod a tartalék tervet', body: 'A csapat tudja, kihez és hogyan kapcsolódjon.' },
+    ],
+    confirmation: 'A kapcsolat fenntartása mostantól terv szerint történik.',
   },
   restored: {
     title: 'A kommunikáció helyreáll.',
