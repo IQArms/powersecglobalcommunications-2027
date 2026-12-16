@@ -22,6 +22,13 @@ import { WorksScreen } from './screens/works-screen'
 
 const STEPS = ['welcome', 'audience', 'choose', 'works', 'collapse', 'contact-family', 'contact-mom', 'contact-lead', 'contact-boss', 'decision', 'another', 'restored', 'reflection', 'final', 'compare', 'solutions'] as const
 const CHAPTERS = STEPS.length - 1
+type AudienceId = 'family' | 'work' | 'team' | 'leader'
+const audienceContactOrder: Record<AudienceId, [0 | 1 | 2 | 3, 0 | 1 | 2 | 3, 0 | 1 | 2 | 3, 0 | 1 | 2 | 3]> = {
+  family: [0, 1, 2, 3],
+  work: [3, 2, 0, 1],
+  team: [2, 0, 1, 3],
+  leader: [3, 2, 0, 1],
+}
 
 export function StoryApp() {
   return (
@@ -35,6 +42,7 @@ function Story() {
   const { t } = useLanguage()
   const [step, setStep] = useState(0)
   const [scenario, setScenario] = useState<ScenarioId>('blackout')
+  const [audience, setAudience] = useState<AudienceId>('family')
   const [collapseDone, setCollapseDone] = useState(false)
   const [decisionDone, setDecisionDone] = useState(false)
 
@@ -91,17 +99,17 @@ function Story() {
                   setScenario(id)
                   setCollapseDone(false)
                   setDecisionDone(false)
-                  goTo(2)
+                  goTo(3)
                 }}
               />
             )}
-            {current === 'audience' && <AudienceScreen onSelect={() => goTo(2)} />}
+            {current === 'audience' && <AudienceScreen onSelect={(id) => { setAudience(id as AudienceId); goTo(2) }} />}
             {current === 'works' && <WorksScreen scenario={scenario} />}
             {current === 'collapse' && <CollapseScreen scenario={scenario} onDone={handleCollapseDone} />}
-            {current === 'contact-family' && <ContactScreen contactIndex={0} />}
-            {current === 'contact-mom' && <ContactScreen contactIndex={1} />}
-            {current === 'contact-lead' && <ContactScreen contactIndex={2} />}
-            {current === 'contact-boss' && <ContactScreen contactIndex={3} />}
+            {current === 'contact-family' && <ContactScreen contactIndex={audienceContactOrder[audience][0]} />}
+            {current === 'contact-mom' && <ContactScreen contactIndex={audienceContactOrder[audience][1]} />}
+            {current === 'contact-lead' && <ContactScreen contactIndex={audienceContactOrder[audience][2]} />}
+            {current === 'contact-boss' && <ContactScreen contactIndex={audienceContactOrder[audience][3]} />}
             {current === 'decision' && <DecisionScreen onDone={() => setDecisionDone(true)} />}
             {current === 'another' && <AnotherWayScreen />}
             {current === 'restored' && <RestoredScreen scenario={scenario} />}
